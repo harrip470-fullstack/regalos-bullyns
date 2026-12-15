@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://mokztmxazzxkbviixtul.supabase.co; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Administración · Regalos para mis Bullyns</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+<script defer src="js/config.js"></script>
+<script defer src="js/effects.js"></script>
+<script defer src="js/admin.js"></script>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<header>
+<a href="index.html" class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Volver al evento</a>
+<nav>
+<button id="logout" hidden>Cerrar sesión</button>
+<button id="music" aria-label="Música navideña" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.6"/><ellipse cx="18" cy="16" rx="3" ry="2.6"/><path class="slash" d="m3 3 18 18"/></svg></button>
+</nav>
+</header>
+<main>
+<h1>Regalos para mis <span>Bullyns</span></h1>
+<div class="mascots" aria-hidden="true">
+<img src="assets/premios/zuricata.png" alt="">
+<img src="assets/premios/shiba-inu.png" alt="">
+<img src="assets/premios/cerdito.png" alt="">
+</div>
+<section class="panel" id="login">
+<h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>Acceso privado</h2>
+<p>Solo para administradores del evento</p>
+<form autocomplete="off" method="post">
+<label for="email">Correo electrónico</label>
+<input id="email" type="email" placeholder="tu@correo.com" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+<label for="password">Contraseña</label>
+<input id="password" type="password" autocomplete="off" placeholder="Introduce tu contraseña" required>
+<button class="primary" type="submit" disabled>Iniciar sesión</button>
+</form>
+<div id="notice" role="status"></div>
+</section>
+<section id="dashboard" class="panel" hidden>
+<h2 tabindex="-1">Panel de administración</h2>
+<p id="account"></p>
+<div class="bar"><strong id="status"></strong><button class="secondary" id="update">Actualizar panel</button></div>
+<div id="feedback" role="status"></div>
+<div id="summary" hidden>
+<dl>
+<div><dt>Invitados registrados</dt><dd id="total"></dd></div>
+<div><dt>Invitados por registrar</dt><dd id="remaining"></dd></div>
+<div><dt>Invitaciones sin utilizar</dt><dd id="pending"></dd></div>
+<div><dt>Regalos disponibles</dt><dd id="available"></dd></div>
+<div><dt>Regalos reservados</dt><dd id="reserved"></dd></div>
+<div><dt>Total de premios</dt><dd id="prizes"></dd></div>
+</dl>
+<section class="block">
+<h3>Invitaciones</h3>
+<form id="invite" autocomplete="off" method="post">
+<label for="username">Usuario de Roblox</label>
+<input id="username" required placeholder="Nombre de usuario" maxlength="21" autocapitalize="none" spellcheck="false">
+<button class="primary" type="submit">Agregar invitado</button>
+</form>
+<div id="inviteNotice" role="status"></div>
+<table aria-label="Invitados del evento">
+<thead><tr><th>Usuario</th><th>Invitación</th><th>Regalo</th><th>Premio</th><th>Entrega</th><th>Código</th></tr></thead>
+<tbody id="guests"></tbody>
+</table>
+<p id="empty" hidden>Aún no hay invitados registrados.</p>
+</section>
+<section class="block">
+<h3>Ganadores y entregas</h3>
+<p id="resultsNotice" role="status"></p>
+<div id="winners"></div>
+</section>
+</div>
+</section>
+</main>
+<dialog id="private" aria-labelledby="codeTitle">
+<h2 id="codeTitle">Código de invitación</h2>
+<p id="recipient"></p>
+<code id="generated"></code>
+<p>Este código se muestra una sola vez. Compártelo únicamente con el invitado.</p>
+<button class="primary" id="copy">Copiar código</button>
+<div id="copyStatus" role="status"></div>
+<button class="secondary" id="dismiss">Cerrar</button>
+</dialog>
+</body>
+</html>

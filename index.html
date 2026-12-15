@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regalos para mis Bullyns · Adopt Me!</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="js/config.js"></script>
+<script defer src="js/supabase.js"></script>
+<script defer src="js/effects.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="tiktok" viewBox="0 0 24 24" stroke="none">
+<path id="nota" d="M13 2h3.6A5.5 5.5 0 0 0 22 7.4V11a9 9 0 0 1-5.4-1.8v6.1a6.6 6.6 0 1 1-7.7-6.5v3.7a3 3 0 1 0 4.1 2.8Z"/>
+<use href="#nota" fill="#25f4ee" x="-.9" y="-.7"/>
+<use href="#nota" fill="#fe2c55" x=".9" y=".7"/>
+<use href="#nota" fill="white"/>
+</symbol>
+<symbol id="paw" viewBox="0 0 32 32" fill="currentColor" stroke="none"><ellipse cx="5" cy="13" rx="3.3" ry="4.6"/><ellipse cx="12" cy="7" rx="3.5" ry="5"/><ellipse cx="21" cy="7" rx="3.5" ry="5"/><ellipse cx="28" cy="13" rx="3.3" ry="4.6"/><path d="M6 23Q16 4 26 23Q30 32 19 29Q16 28 13 29Q2 32 6 23"/></symbol>
+<symbol id="gift" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="5" rx="1"/><path d="M4 13v8h16v-8M12 21V8C0 9 7-5 12 8c12 1 5-13 0 0"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></symbol>
+</svg>
+<div id="sky" aria-hidden="true"></div>
+<header>
+<div class="brand"><svg><use href="#paw"/></svg>Adopt Me!</div>
+<nav>
+<a href="#premios"><svg><use href="#gift"/></svg>Premios</a>
+<a class="tiktok" href="https://www.tiktok.com/@adoptme_20050" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#tiktok"/></svg>TikTok</a>
+<button id="music" aria-label="Música navideña" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.6"/><ellipse cx="18" cy="16" rx="3" ry="2.6"/><path class="slash" d="m3 3 18 18"/></svg></button>
+</nav>
+</header>
+<main>
+<h1 id="title"></h1>
+<p id="intro">Participa por una mascota de Adopt Me! · Reservas deshabilitadas</p>
+<div id="caption" role="status">Consultando el evento…</div>
+<div id="clock" role="timer">
+<div><b>--</b>Días</div><div><b>--</b>Horas</div><div><b>--</b>Minutos</div><div><b>--</b>Segundos</div>
+</div>
+<section class="panel">
+<div class="bar">
+<h2><svg><use href="#gift"/></svg><span id="heading">Regalos del evento</span></h2>
+<div class="counts" aria-live="polite" hidden><span id="free"></span><span id="taken"></span></div>
+</div>
+<a class="primary" id="results" href="#ganadores" hidden>Ver ganadores</a>
+<div id="grid"></div>
+</section>
+<section id="premios" class="panel">
+<h2><svg><use href="#paw"/></svg>Mascotas del sorteo</h2>
+<h3>Premios grandes</h3>
+<ul id="grandes" class="prizes"></ul>
+<h3>Otros premios</h3>
+<ul id="otros" class="prizes"></ul>
+</section>
+<section id="ganadores" class="panel" hidden>
+<h2><svg><use href="#paw"/></svg>Ganadores de Navidad</h2>
+<div id="lista"></div>
+</section>
+</main>
+<footer>
+<div class="organizer">
+<span>Organizado por <strong>@adoptme_20050</strong></span>
+<a class="tiktok" href="https://www.tiktok.com/@adoptme_20050" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#tiktok"/></svg>Sígueme en TikTok</a>
+</div>
+Evento de fans · Disponibilidad actualizada cada 5 segundos.
+</footer>
+<dialog aria-labelledby="dialogTitle">
+<button class="close" aria-label="Cerrar">×</button>
+<div id="art"></div>
+<h2 id="dialogTitle"></h2>
+<div id="message"></div>
+<form hidden autocomplete="off">
+<label for="user">Usuario de Roblox</label>
+<input id="user" placeholder="Tu nombre de usuario" maxlength="21" required autocomplete="off" autocapitalize="none" spellcheck="false">
+<label for="code">Código privado de invitación</label>
+<input id="code" type="password" placeholder="Tu código de invitación" required autocomplete="off" autocapitalize="none" spellcheck="false">
+<small>Solo para invitados del grupo de TikTok. Puedes elegir un solo regalo y tu elección es definitiva. Tu nombre será público.</small>
+<div id="error" role="alert"></div>
+<button disabled type="submit" class="primary">Confirmar reserva</button>
+</form>
+<button class="primary" id="ok">Entendido</button>
+</dialog>
+</body></html>
