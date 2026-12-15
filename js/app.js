@@ -29,7 +29,23 @@ function updateForm() {
 }
 
 function selectGift(number) {
-  if (sending || !available(number)) return;
+  if (sending) return;
+  if (clock?.upcomingStart) {
+    const options = {timeZone:"America/La_Paz"};
+    const start = new Date(clock.upcomingStart);
+    const date = start.toLocaleDateString("es-BO", {...options,day:"numeric",month:"long"});
+    const time = start.toLocaleTimeString("es-BO", {...options,hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+    form.hidden = true;
+    $("#ok").hidden = false;
+    $("#art").replaceChildren(gift(number));
+    $("#dialogTitle").textContent = "🎁 ¡Todavía no puedes reservar tu regalo!";
+    $("#message").textContent = `Las reservas estarán disponibles desde el ${date} a las ${time}, hora de Bolivia.\n\n¡Vuelve pronto para elegir tu regalo!`;
+    modal.dataset.upcoming = "true";
+    modal.showModal();
+    $("#ok").focus();
+    return;
+  }
+  if (!available(number)) return;
   selected = number;
   form.reset();
   form.hidden = false;
@@ -44,7 +60,7 @@ function selectGift(number) {
 
 $(".close").onclick = $("#ok").onclick = () => modal.close();
 modal.oncancel = e => { if (sending) e.preventDefault(); };
-modal.onclose = () => { form.reset(); selected = null; };
+modal.onclose = () => { delete modal.dataset.upcoming; form.reset(); selected = null; };
 
 form.onsubmit = async e => {
   e.preventDefault();
@@ -130,7 +146,7 @@ function drawResults(rows) {
 }
 
 function drawGifts(gifts, opened) {
-  const signature = JSON.stringify([opened,enabled,gifts]);
+  const signature = JSON.stringify([opened,enabled,clock?.upcomingStart,gifts]);
   if (lastGrid === signature) return;
   lastGrid = signature;
   const count = gifts.filter(g => g.reserved).length;
@@ -143,7 +159,7 @@ function drawGifts(gifts, opened) {
   for (const {number, reserved, owner, name, pet} of gifts) {
     const button = document.createElement("button");
     button.type = "button";
-    button.disabled = !enabled || reserved;
+    button.disabled = !clock?.upcomingStart && (!enabled || reserved);
     button.onclick = () => selectGift(number);
     button.className = "box" + (reserved && !opened ? " reserved" : "");
     const status = reserved ? (owner ? "reservado por "+owner : "reservado") : "sin reserva";
@@ -210,6 +226,7 @@ async function loadResults() {
 
 function updateAvailability() {
   enabled = canReserve();
+  if (modal.open && modal.dataset.upcoming && !clock?.upcomingStart) modal.close();
   $("#intro").textContent = resultsReady ? "¡Gracias por celebrar la Navidad con nosotros!" :
     enabled ? "Elige un regalo y participa por una mascota de Adopt Me!" :
     "Participa por una mascota de Adopt Me! · Reservas deshabilitadas";

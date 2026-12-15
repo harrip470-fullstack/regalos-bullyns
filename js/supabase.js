@@ -49,6 +49,7 @@ const datos = (() => {
     // Avanza con tiempo monotónico entre consultas, sin depender del reloj local.
     return { gifts, clock: {
       remaining: reveal - server, received: performance.now(),
+      upcomingStart: server < start ? start : null,
       enabled: event_status === "open" && server >= start && server < reveal,
       canReveal: ["open","closed","revealed"].includes(event_status)
     } };
